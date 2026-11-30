@@ -1,0 +1,3 @@
+"""
+FitWit Schemas Package
+"""

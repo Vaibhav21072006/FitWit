@@ -1,0 +1,124 @@
+{
+  "version": "1.1",
+  "boneConvention": [
+    "Hips",
+    "Spine",
+    "Chest",
+    "ShoulderL",
+    "UpperArmL",
+    "ForeArmL",
+    "ShoulderR",
+    "UpperArmR",
+    "ForeArmR",
+    "SkirtL1",
+    "SkirtL2",
+    "SkirtL3",
+    "SkirtR1",
+    "SkirtR2",
+    "SkirtR3"
+  ],
+  "anchors2D": {
+    "/garments/midnight_tuxedo.png": {
+      "neckline": { "x": 0.50, "y": 0.25 },
+      "shoulderL": { "x": 0.24, "y": 0.29 },
+      "shoulderR": { "x": 0.76, "y": 0.29 },
+      "hem": { "x": 0.50, "y": 0.98 },
+      "sleeveCuffL": { "x": 0.11, "y": 0.76 },
+      "sleeveCuffR": { "x": 0.89, "y": 0.76 }
+    },
+    "/garments/velvet_blazer.png": {
+      "neckline": { "x": 0.50, "y": 0.08 },
+      "shoulderL": { "x": 0.23, "y": 0.14 },
+      "shoulderR": { "x": 0.77, "y": 0.14 },
+      "hem": { "x": 0.50, "y": 0.96 },
+      "sleeveCuffL": { "x": 0.08, "y": 0.72 },
+      "sleeveCuffR": { "x": 0.92, "y": 0.72 }
+    },
+    "/garments/denim_jacket.png": {
+      "neckline": { "x": 0.50, "y": 0.06 },
+      "shoulderL": { "x": 0.25, "y": 0.12 },
+      "shoulderR": { "x": 0.75, "y": 0.12 },
+      "hem": { "x": 0.50, "y": 0.98 },
+      "sleeveCuffL": { "x": 0.10, "y": 0.74 },
+      "sleeveCuffR": { "x": 0.90, "y": 0.74 }
+    },
+    "/garments/cashmere_knit.png": {
+      "neckline": { "x": 0.50, "y": 0.07 },
+      "shoulderL": { "x": 0.25, "y": 0.14 },
+      "shoulderR": { "x": 0.75, "y": 0.14 },
+      "hem": { "x": 0.50, "y": 0.93 },
+      "sleeveCuffL": { "x": 0.10, "y": 0.72 },
+      "sleeveCuffR": { "x": 0.90, "y": 0.72 }
+    },
+    "/garments/silk_trench_clean.png": {
+      "neckline": { "x": 0.50, "y": 0.17 },
+      "shoulderL": { "x": 0.24, "y": 0.21 },
+      "shoulderR": { "x": 0.76, "y": 0.21 },
+      "hem": { "x": 0.50, "y": 0.94 },
+      "sleeveCuffL": { "x": 0.08, "y": 0.70 },
+      "sleeveCuffR": { "x": 0.92, "y": 0.70 }
+    }
+  },
+  "garments": [
+    {
+      "id": "aurora",
+      "name": "Aurora A-Line",
+      "length": "midi",
+      "flare": 0.6,
+      "sleeve": "none",
+      "neckline": "scoop",
+      "color": "#CDAA6B",
+      "glbUrl": "/garments/aurora.glb"
+    },
+    {
+      "id": "midnight",
+      "name": "Midnight Slip",
+      "length": "maxi",
+      "flare": 0.25,
+      "sleeve": "none",
+      "neckline": "v",
+      "color": "#1B1A2E",
+      "glbUrl": "/garments/midnight.glb"
+    },
+    {
+      "id": "ember",
+      "name": "Ember Bodycon",
+      "length": "knee",
+      "flare": 0.05,
+      "sleeve": "short",
+      "neckline": "round",
+      "color": "#8C2F1F",
+      "glbUrl": "/garments/ember.glb"
+    },
+    {
+      "id": "ivory",
+      "name": "Ivory Shirt Dress",
+      "length": "midi",
+      "flare": 0.35,
+      "sleeve": "long",
+      "neckline": "collar",
+      "color": "#F5ECD9",
+      "glbUrl": "/garments/ivory.glb"
+    },
+    {
+      "id": "emerald",
+      "name": "Emerald Maxi",
+      "length": "maxi",
+      "flare": 0.7,
+      "sleeve": "short",
+      "neckline": "v",
+      "color": "#1F5B4A",
+      "glbUrl": "/garments/emerald.glb"
+    },
+    {
+      "id": "noir",
+      "name": "Noir Mini",
+      "length": "mini",
+      "flare": 0.4,
+      "sleeve": "none",
+      "neckline": "square",
+      "color": "#111111",
+      "glbUrl": "/garments/noir.glb"
+    }
+  ]
+}

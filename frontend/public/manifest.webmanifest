@@ -1,0 +1,17 @@
+{
+  "name": "FitWit — Intelligent Style",
+  "short_name": "FitWit",
+  "description": "AI Body Scanning, Virtual Try-On & Skin-Tone Colour Intelligence",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0908",
+  "theme_color": "#14120C",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

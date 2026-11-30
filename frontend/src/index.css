@@ -1,0 +1,336 @@
+/* ─────────────────────────────────────────────────────────────
+   FitWit Design System — Warm Champagne / Dark Earth Theme
+   ALL colours are defined here. Never use hard-coded hex in JSX.
+   ───────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+/* ── Design Tokens ──────────────────────────────────────────── */
+:root {
+  /* Surfaces */
+  --bg:          #0A0908;
+  --surface:     #1C1812;
+  --surface-2:   #26201A;
+  --surface-3:   #312820;
+
+  /* Borders */
+  --border:      #3A3126;
+  --border-gold: rgba(180, 156, 132, 0.45);
+
+  /* Brand colours */
+  --bronze:       #6C543C;
+  --accent:       #B49C84;   /* champagne gold */
+  --accent-hover: #CDB596;
+  --accent-glow:  rgba(180, 156, 132, 0.18);
+  --accent-dim:   #8A7260;
+
+  /* Text */
+  --text:       #F3EEE4;    /* ivory */
+  --text-muted: #A89C8A;
+  --text-dim:   #6E6459;
+
+  /* Legacy aliases kept so old components don't break */
+  --obsidian:          var(--bg);
+  --bg-secondary:      rgba(26, 20, 14, 0.5);
+  --bg-tertiary:       rgba(38, 32, 26, 0.55);
+  --bg-card:           rgba(28, 24, 18, 0.80);
+  --bg-card-hover:     rgba(44, 36, 26, 0.92);
+  --purple-deep:       var(--surface);
+  --purple-royal:      var(--surface-2);
+  --purple-electric:   var(--accent);
+  --purple-glow:       var(--accent);
+  --lavender-soft:     var(--text);
+  --magenta-accent:    var(--accent-hover);
+  --gold:              var(--accent);
+  --gold-light:        var(--accent-hover);
+  --gold-dim:          var(--accent-dim);
+  --t1:                var(--text);
+  --t2:                var(--text-muted);
+  --t3:                var(--text-dim);
+  --glass-bg:          rgba(26, 20, 14, 0.72);
+  --glass-border:      var(--border-gold);
+  --glass-glow:        0 8px 32px rgba(180, 156, 132, 0.12);
+
+  /* Fonts */
+  --fd: 'Cormorant Garamond', Georgia, serif;
+  --fb: 'Inter', 'Manrope', sans-serif;
+  --fm: 'Manrope', 'Inter', sans-serif;
+
+  /* Layout */
+  --nav-h:  76px;
+  --tr:     0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   18px;
+  --r-xl:   28px;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  /* overflow-x: clip keeps horizontal overflow hidden
+     WITHOUT creating a new scroll container — window.scrollY stays intact */
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--fb);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  /* clip instead of hidden — does NOT block window scroll events */
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* #root must never be a scroll container */
+#root {
+  min-height: 100vh;
+  overflow: visible;
+}
+
+button  { cursor: pointer; border: none; background: none; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent), var(--bronze));
+  border-radius: 4px;
+}
+
+/* ── Layout ─────────────────────────────────────────────────── */
+.container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.section {
+  padding: 120px 0;
+  position: relative;
+  background: transparent;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--fm);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.section-label::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-family: var(--fd);
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--accent);
+  /* no gradient clip — keeps AA compliance */
+}
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card-glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+  transition: border-color var(--tr), transform var(--tr), box-shadow var(--tr);
+}
+
+.card-glass:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 36px rgba(180,156,132,0.14);
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 34px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all var(--tr);
+  position: relative;
+  white-space: nowrap;
+}
+
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Primary — solid champagne gold */
+.btn-gold {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  box-shadow: 0 2px 16px rgba(180,156,132,0.25);
+}
+.btn-gold:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(180,156,132,0.40);
+}
+
+/* Secondary — outline ivory */
+.btn-outline {
+  border: 1px solid rgba(243,238,228,0.45);
+  color: var(--text);
+  background: transparent;
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Legacy alias */
+.btn-purple {
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  box-shadow: 0 2px 16px rgba(180,156,132,0.25);
+}
+.btn-purple:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* ── Inputs ─────────────────────────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--r-sm);
+  padding: 10px 14px;
+  transition: border-color var(--tr);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(180,156,132,0.12);
+}
+input::placeholder { color: var(--text-dim); }
+
+/* ── Section spotlight glow ─────────────────────────────────── */
+.section-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%,
+    rgba(180,156,132,0.09) 0%, transparent 70%);
+  z-index: 0;
+}
+
+/* ── Gold hairline divider ──────────────────────────────────── */
+.hairline {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-gold), transparent);
+  border: none;
+}
+
+/* ── Glow orb (replaces purple orbs) ───────────────────────── */
+.glow-orb-purple {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(180,156,132,0.18) 0%,
+    rgba(108,84,60,0.07) 55%,
+    transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Hero video ─────────────────────────────────────────────── */
+.hero-poster { display: none; }
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .section { padding: 80px 0; }
+}
+
+/* ── Scroll-Reveal Animations ───────────────────────────────── */
+
+/* Base hidden state */
+.reveal,
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+/* Direction variants */
+[data-reveal="up"]    { transform: translateY(24px); }
+[data-reveal="down"]  { transform: translateY(-24px); }
+[data-reveal="left"]  { transform: translateX(-32px); }
+[data-reveal="right"] { transform: translateX(32px); }
+[data-reveal="scale"] { transform: scale(0.94); }
+[data-reveal="fade"]  { transform: none; }
+
+/* Visible — triggered by JS adding .revealed / .is-visible */
+.reveal.revealed,
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* JS-failure fallback: if JS never initializes, reveal everything after 2s */
+html:not(.js-reveal-ready) .reveal,
+html:not(.js-reveal-ready) [data-reveal] {
+  animation: revealFallback 0.5s 2s forwards;
+}
+@keyframes revealFallback {
+  to { opacity: 1; transform: none; }
+}
+
+/* Stagger delays */
+[data-reveal-delay="80"],  .reveal-delay-80  { transition-delay: 0.08s; }
+[data-reveal-delay="100"], .reveal-delay-100 { transition-delay: 0.10s; }
+[data-reveal-delay="120"], .reveal-delay-120 { transition-delay: 0.12s; }
+[data-reveal-delay="200"], .reveal-delay-200 { transition-delay: 0.20s; }
+[data-reveal-delay="300"], .reveal-delay-300 { transition-delay: 0.30s; }
+[data-reveal-delay="400"], .reveal-delay-400 { transition-delay: 0.40s; }
+[data-reveal-delay="500"], .reveal-delay-500 { transition-delay: 0.50s; }
+[data-reveal-delay="600"], .reveal-delay-600 { transition-delay: 0.60s; }
+[data-reveal-delay="700"], .reveal-delay-700 { transition-delay: 0.70s; }
+[data-reveal-delay="800"], .reveal-delay-800 { transition-delay: 0.80s; }

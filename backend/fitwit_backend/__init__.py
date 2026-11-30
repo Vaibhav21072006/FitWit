@@ -1,0 +1,3 @@
+"""
+FitWit Backend Django Package
+"""

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="fitwit-app-gold" x1="12" y1="10" x2="88" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6E6BE" />
+      <stop offset="0.5" stop-color="#CDAA6B" />
+      <stop offset="1" stop-color="#8F7548" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="96" height="96" rx="22" fill="#14120C" stroke="#8F7548" stroke-width="2" />
+  <g transform="translate(14, 14) scale(0.72)">
+    <circle cx="50" cy="50" r="45" stroke="url(#fitwit-app-gold)" stroke-width="2" />
+    <path d="M38 28V74M38 28H55M38 51H56" stroke="url(#fitwit-app-gold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M69 15Q70.5 27 83 28.5Q70.5 30 69 42Q67.5 30 55 28.5Q67.5 27 69 15Z" fill="url(#fitwit-app-gold)" />
+  </g>
+</svg>
